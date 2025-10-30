@@ -156,6 +156,7 @@ Licensed under the GNU GPL v3 or later
       const $nextVersionInfoCurrent = $( "#next-version-info-current" );
       const $nextVersionInfoRevision = $( "#next-version-info-revision" );
       const $nextVersionInfoAge = $( "#next-version-info-age" );
+
       const $nextReleaseCurrentMinusAge = $( "#next-release-current-minus-age" );
       const $nextReleaseAge = $( "#next-release-age" );
       const $nextReleaseRevision = $( "#next-release-revision" );
@@ -163,6 +164,7 @@ Licensed under the GNU GPL v3 or later
       $nextVersionInfoCurrent.val(nextCurrent);
       $nextVersionInfoRevision.val(nextRevision);
       $nextVersionInfoAge.val(nextAge);
+
       $nextReleaseCurrentMinusAge.val(nextCurrentMinusAge);
       $nextReleaseAge.val(nextAge);
       $nextReleaseRevision.val(nextRevision);
@@ -170,6 +172,7 @@ Licensed under the GNU GPL v3 or later
       syncErrorOrDifferent($nextVersionInfoCurrent, combinedValid, currentDiffers);
       syncErrorOrDifferent($nextVersionInfoRevision, combinedValid, revisionDiffers);
       syncErrorOrDifferent($nextVersionInfoAge, combinedValid, ageDiffers);
+
       syncErrorOrDifferent($nextReleaseCurrentMinusAge, combinedValid, currentMinusAgeDiffers);
       syncErrorOrDifferent($nextReleaseAge, combinedValid, ageDiffers);
       syncErrorOrDifferent($nextReleaseRevision, combinedValid, revisionDiffers);
