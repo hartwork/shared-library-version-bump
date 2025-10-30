@@ -44,6 +44,16 @@ Licensed under the GNU GPL v3 or later
       color: #212529;
       text-decoration: none;
     }
+
+    /* Get rid of green/red icons in checkboxes */
+    .was-validated .form-control:valid, .form-control.is-valid {
+      background-image: unset !important;
+      padding-right: .75rem !important;
+    }
+    .was-validated .form-control:valid, .form-control.is-invalid {
+      background-image: unset !important;
+      padding-right: .75rem !important;
+    }
   </style>
 
   <script>
