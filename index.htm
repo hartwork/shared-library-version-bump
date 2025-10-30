@@ -161,6 +161,11 @@ Licensed under the GNU GPL v3 or later
       const $nextReleaseAge = $( "#next-release-age" );
       const $nextReleaseRevision = $( "#next-release-revision" );
 
+      const $nextCMakeMajor = $( "#next-cmake-major" );
+      const $nextCMakeMinor = $( "#next-cmake-minor" );
+      const $nextCMakePatch = $( "#next-cmake-patch" );
+      const $nextCMakeSoversion = $( "#next-cmake-soversion" );
+
       $nextVersionInfoCurrent.val(nextCurrent);
       $nextVersionInfoRevision.val(nextRevision);
       $nextVersionInfoAge.val(nextAge);
@@ -169,6 +174,11 @@ Licensed under the GNU GPL v3 or later
       $nextReleaseAge.val(nextAge);
       $nextReleaseRevision.val(nextRevision);
 
+      $nextCMakeMajor.val(nextCurrentMinusAge);
+      $nextCMakeMinor.val(nextAge);
+      $nextCMakePatch.val(nextRevision);
+      $nextCMakeSoversion.val(nextCurrentMinusAge);
+
       syncErrorOrDifferent($nextVersionInfoCurrent, combinedValid, currentDiffers);
       syncErrorOrDifferent($nextVersionInfoRevision, combinedValid, revisionDiffers);
       syncErrorOrDifferent($nextVersionInfoAge, combinedValid, ageDiffers);
@@ -176,6 +186,11 @@ Licensed under the GNU GPL v3 or later
       syncErrorOrDifferent($nextReleaseCurrentMinusAge, combinedValid, currentMinusAgeDiffers);
       syncErrorOrDifferent($nextReleaseAge, combinedValid, ageDiffers);
       syncErrorOrDifferent($nextReleaseRevision, combinedValid, revisionDiffers);
+
+      syncErrorOrDifferent($nextCMakeMajor, combinedValid, currentMinusAgeDiffers);
+      syncErrorOrDifferent($nextCMakeMinor, combinedValid, ageDiffers);
+      syncErrorOrDifferent($nextCMakePatch, combinedValid, revisionDiffers);
+      syncErrorOrDifferent($nextCMakeSoversion, combinedValid, currentMinusAgeDiffers);
     }
 
     function syncIsValid($target, isValid) {
@@ -428,7 +443,7 @@ Licensed under the GNU GPL v3 or later
         <h2 class="display-4">Upcoming Release</h2>
         <div class="container">
           <div class="form-row">
-            <label class="col-form-label tt">-version-info</label>
+            <label class="col-form-label tt">LDFLAGS: -version-info</label>
             <input type="text" class="form-control" id="next-version-info-current" value="?" readonly></input>
             <label class="col-form-label">:</label>
             <input type="text" class="form-control" id="next-version-info-revision" value="?" readonly></input>
@@ -443,6 +458,18 @@ Licensed under the GNU GPL v3 or later
             <input type="text" class="form-control" id="next-release-age" value="?" readonly></input>
             <label class="col-form-label">.</label>
             <input type="text" class="form-control" id="next-release-revision" value="?" readonly></input>
+          </div>
+
+          <div class="form-row mt-2">
+            <label class="col-form-label tt">CMake: set_target_properties(superduper PROPERTIES VERSION </label>
+            <input type="text" class="form-control" id="next-cmake-major" value="?" readonly></input>
+            <label class="col-form-label tt">.</label>
+            <input type="text" class="form-control" id="next-cmake-minor" value="?" readonly></input>
+            <label class="col-form-label tt">.</label>
+            <input type="text" class="form-control" id="next-cmake-patch" value="?" readonly></input>
+            <label class="col-form-label tt">SOVERSION</label>
+            <input type="text" class="form-control" id="next-cmake-soversion" value="?" readonly></input>
+            <label class="col-form-label tt">)</label>
           </div>
         </div>
       </div>
