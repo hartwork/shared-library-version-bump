@@ -156,23 +156,41 @@ Licensed under the GNU GPL v3 or later
       const $nextVersionInfoCurrent = $( "#next-version-info-current" );
       const $nextVersionInfoRevision = $( "#next-version-info-revision" );
       const $nextVersionInfoAge = $( "#next-version-info-age" );
+
       const $nextReleaseCurrentMinusAge = $( "#next-release-current-minus-age" );
       const $nextReleaseAge = $( "#next-release-age" );
       const $nextReleaseRevision = $( "#next-release-revision" );
 
+      const $nextCMakeMajor = $( "#next-cmake-major" );
+      const $nextCMakeMinor = $( "#next-cmake-minor" );
+      const $nextCMakePatch = $( "#next-cmake-patch" );
+      const $nextCMakeSoversion = $( "#next-cmake-soversion" );
+
       $nextVersionInfoCurrent.val(nextCurrent);
       $nextVersionInfoRevision.val(nextRevision);
       $nextVersionInfoAge.val(nextAge);
+
       $nextReleaseCurrentMinusAge.val(nextCurrentMinusAge);
       $nextReleaseAge.val(nextAge);
       $nextReleaseRevision.val(nextRevision);
 
+      $nextCMakeMajor.val(nextCurrentMinusAge);
+      $nextCMakeMinor.val(nextAge);
+      $nextCMakePatch.val(nextRevision);
+      $nextCMakeSoversion.val(nextCurrentMinusAge);
+
       syncErrorOrDifferent($nextVersionInfoCurrent, combinedValid, currentDiffers);
       syncErrorOrDifferent($nextVersionInfoRevision, combinedValid, revisionDiffers);
       syncErrorOrDifferent($nextVersionInfoAge, combinedValid, ageDiffers);
+
       syncErrorOrDifferent($nextReleaseCurrentMinusAge, combinedValid, currentMinusAgeDiffers);
       syncErrorOrDifferent($nextReleaseAge, combinedValid, ageDiffers);
       syncErrorOrDifferent($nextReleaseRevision, combinedValid, revisionDiffers);
+
+      syncErrorOrDifferent($nextCMakeMajor, combinedValid, currentMinusAgeDiffers);
+      syncErrorOrDifferent($nextCMakeMinor, combinedValid, ageDiffers);
+      syncErrorOrDifferent($nextCMakePatch, combinedValid, revisionDiffers);
+      syncErrorOrDifferent($nextCMakeSoversion, combinedValid, currentMinusAgeDiffers);
     }
 
     function syncIsValid($target, isValid) {
@@ -353,38 +371,38 @@ Licensed under the GNU GPL v3 or later
       so that I can <em>help you with that</em>&hellip;
     </p>
 
-    <div class="jumbotron">
+    <div class="jumbotron py-5">
 
       <div id="prev-release">
         <h2 class="display-4 mt-0">Previous Release</h2>
         <div class="container">
           <div class="custom-control custom-checkbox">
-          <input class="custom-control-input" type="checkbox" id="prev-exists">
-          <label class="custom-control-label" for="prev-exists">
-            There is a previous release
-          </label>
+            <input class="custom-control-input" type="checkbox" id="prev-exists">
+            <label class="custom-control-label" for="prev-exists">
+              There is a previous release
+            </label>
           </div>
           <div class="form-row">
-          <label class="col-form-label tt">-version-info</label>
-          <input type="text" class="form-control" id="prev-version-info-current" value="22"></input>
-          <label class="col-form-label">:</label>
-          <input type="text" class="form-control" id="prev-version-info-revision" value="40"></input>
-          <label class="col-form-label">:</label>
-          <input type="text" class="form-control" id="prev-version-info-age" value="5"></input>
+            <label class="col-form-label tt">-version-info</label>
+            <input type="text" class="form-control" id="prev-version-info-current" value="22"></input>
+            <label class="col-form-label">:</label>
+            <input type="text" class="form-control" id="prev-version-info-revision" value="40"></input>
+            <label class="col-form-label">:</label>
+            <input type="text" class="form-control" id="prev-version-info-age" value="5"></input>
 
-          <label class="col-form-label">&harr;</label>
+            <label class="col-form-label">&harr;</label>
 
-          <label class="col-form-label tt">libsuperduper.so.</label>
-          <input type="text" class="form-control" id="prev-release-current-minus-age" value="17"></input>
-          <label class="col-form-label">.</label>
-          <input type="text" class="form-control" id="prev-release-age" value="5"></input>
-          <label class="col-form-label">.</label>
-          <input type="text" class="form-control" id="prev-release-revision" value="40"></input>
+            <label class="col-form-label tt">libsuperduper.so.</label>
+            <input type="text" class="form-control" id="prev-release-current-minus-age" value="17"></input>
+            <label class="col-form-label">.</label>
+            <input type="text" class="form-control" id="prev-release-age" value="5"></input>
+            <label class="col-form-label">.</label>
+            <input type="text" class="form-control" id="prev-release-revision" value="40"></input>
           </div>
         </div>
       </div>
 
-      <div id="changes-made" class="mb-5">
+      <div id="changes-made" class="mb-3">
         <h2 class="mt-4">
             <span class="display-4">Changes Made</span>
             <small class="text-muted">in the Mean Time</small>
@@ -425,7 +443,7 @@ Licensed under the GNU GPL v3 or later
         <h2 class="display-4">Upcoming Release</h2>
         <div class="container">
           <div class="form-row">
-            <label class="col-form-label tt">-version-info</label>
+            <label class="col-form-label tt">LDFLAGS: -version-info</label>
             <input type="text" class="form-control" id="next-version-info-current" value="?" readonly></input>
             <label class="col-form-label">:</label>
             <input type="text" class="form-control" id="next-version-info-revision" value="?" readonly></input>
@@ -440,6 +458,18 @@ Licensed under the GNU GPL v3 or later
             <input type="text" class="form-control" id="next-release-age" value="?" readonly></input>
             <label class="col-form-label">.</label>
             <input type="text" class="form-control" id="next-release-revision" value="?" readonly></input>
+          </div>
+
+          <div class="form-row mt-2">
+            <label class="col-form-label tt">CMake: set_target_properties(superduper PROPERTIES VERSION </label>
+            <input type="text" class="form-control" id="next-cmake-major" value="?" readonly></input>
+            <label class="col-form-label tt">.</label>
+            <input type="text" class="form-control" id="next-cmake-minor" value="?" readonly></input>
+            <label class="col-form-label tt">.</label>
+            <input type="text" class="form-control" id="next-cmake-patch" value="?" readonly></input>
+            <label class="col-form-label tt">SOVERSION</label>
+            <input type="text" class="form-control" id="next-cmake-soversion" value="?" readonly></input>
+            <label class="col-form-label tt">)</label>
           </div>
         </div>
       </div>
